@@ -89,10 +89,3 @@ SonarQube: quality gate aprobado, 0 bugs, 0 vulnerabilidades, 0% duplicación, 6
 | ![Grafana](docs/capturas/18-grafana.png) | ![SonarQube](docs/capturas/19-sonarqube.png) |
 
 Todas en [`docs/capturas`](docs/capturas).
-
-## Límites conocidos
-
-Sin doble aprobación, cierre de periodo, saldos contables, MFA ni webhooks reales de pasarela. Los reportes
-cargan las órdenes de un comercio en memoria: suficiente para miles, habría que agregar en SQL para más.
-
-Construido con ayuda de Claude Code. Diseño en [`docs/diseno.md`](docs/diseno.md).

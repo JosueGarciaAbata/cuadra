@@ -4,7 +4,7 @@ Fecha: 2026-12-23. Referencia visual: `docs/maqueta.html` con el tema azul eléc
 
 ## Por qué
 Un comercio vende por varios canales y el dinero que llega no coincide con lo vendido. Cuadra cruza órdenes
-con movimientos de pasarelas y bancos, y explica cada diferencia. Proyecto de portafolio: datos 100% inventados.
+con movimientos de pasarelas y bancos, y explica cada diferencia.
 
 ## No es
 Contabilidad, ni conciliación contable de saldos, ni mueve dinero.

@@ -1,0 +1,60 @@
+<header>
+  <button type="button" class="bare" aria-label="Menú" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())">
+    <app-icon name="list" />
+  </button>
+  <app-logo class="brand" [dark]="true" />
+  <input class="search" type="search" placeholder="Buscar orden, cliente o pagador" aria-label="Buscar"
+    [value]="ui.search()" (input)="search($any($event.target).value)" />
+  @if (auth.canEdit()) {
+    <button type="button" class="primary" (click)="ui.creatingOrder.set(true)">+ Nueva orden</button>
+  }
+  <button type="button" class="bare" aria-label="Notificaciones" [attr.aria-expanded]="bellOpen()" (click)="bellOpen.set(!bellOpen())">
+    <app-icon name="bell" /> {{ notices.value()?.total }}
+  </button>
+  <span class="who">{{ auth.session()!.name }}<small>{{ ROLE_LABEL[auth.session()!.role] }}</small></span>
+  <button type="button" class="bare" aria-label="Cerrar sesión" title="Cerrar sesión" (click)="auth.logout()">
+    <app-icon name="exit" />
+  </button>
+</header>
+
+@if (bellOpen()) {
+  <div class="notices">
+    @for (o of notices.value()?.items; track o.id) {
+      <button type="button" class="notice" (click)="openNotice(o.id)">
+        <b class="{{ STATUS[o.status].css }}">{{ STATUS[o.status].label }}</b>
+        <span>Orden #{{ o.number }}, {{ o.customer }}</span>
+      </button>
+    } @empty {
+      <p>{{ notices.error() || (notices.loading() ? 'Cargando…' : 'Sin avisos') }}</p>
+    }
+  </div>
+}
+
+<div class="layout">
+  @if (menuOpen()) {
+    <nav aria-label="Principal" (click)="closeOnPhone($event)">
+      @for (m of menu(); track m.path) {
+        <a [routerLink]="m.path" routerLinkActive="active" ariaCurrentWhenActive="page">
+          <app-icon [name]="m.icon" />{{ m.label }}
+          @if (m.path === '/excepciones') { <b>{{ notices.value()?.total }}</b> }
+        </a>
+      }
+      <h4>Canales</h4>
+      @for (c of topChannels(); track c.name) {
+        <button type="button" (click)="showChannel(c.name)"><span class="av">{{ initials(c.name) }}</span>{{ c.name }}<b>{{ c.pending }}</b></button>
+      }
+      @if (ui.channels.value(); as all) {
+        <button type="button" (click)="showChannel('')">Ver los {{ all.length }} canales</button>
+      } @else if (ui.channels.error()) {
+        <button type="button" (click)="ui.channels.reload()">Reintentar canales</button>
+      }
+    </nav>
+  }
+  <main><router-outlet /></main>
+</div>
+
+@if (ui.orderId(); as id) {
+  @for (current of [id]; track current) { <app-order-dialog [id]="current" /> }
+}
+@if (ui.creatingOrder()) { <app-new-order-dialog /> }
+<div class="toast" role="status">{{ ui.toast() }}</div>

@@ -10,3 +10,4 @@ dist/
 .sonarqube/
 TestResults/
 tests/**/TestResults/
+docs/propuestas/

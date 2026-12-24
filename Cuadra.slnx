@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cuadra.Api/Cuadra.Api.csproj" />
+    <Project Path="src/Cuadra.Application/Cuadra.Application.csproj" />
+    <Project Path="src/Cuadra.Domain/Cuadra.Domain.csproj" />
+    <Project Path="src/Cuadra.Infrastructure/Cuadra.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cuadra.IntegrationTests/Cuadra.IntegrationTests.csproj" />
+    <Project Path="tests/Cuadra.UnitTests/Cuadra.UnitTests.csproj" />
+  </Folder>
+</Solution>

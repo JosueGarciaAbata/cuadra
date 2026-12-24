@@ -9,3 +9,4 @@ dist/
 .scannerwork/
 .sonarqube/
 TestResults/
+tests/**/TestResults/

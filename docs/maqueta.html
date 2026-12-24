@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadra</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--s1:#fff;--s2:#f3f2f8;--s3:#dddbe8;--tx:#201f33;--gr:#66647a;--az:#b9a4fb;--ok:#1f7a45;--rev:#8a5a00;--mal:#b3372f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 "Plus Jakarta Sans","Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:8px;background:var(--s2);padding:8px 16px;font-weight:500;white-space:nowrap}
+button:hover{background:var(--s3)}
+button.az{background:var(--az);color:var(--tx)}button.az:hover{background:#a78bfa}
+input,select{background:#fff;border:1px solid var(--s3);border-radius:8px;padding:7px 10px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+:focus-visible{outline:2px solid var(--az)}
+header{position:sticky;top:0;z-index:3;height:56px;background:var(--bg);display:flex;align-items:center;gap:16px;padding:0 16px}
+.logo{font-size:20px;font-weight:700;display:flex;gap:8px;align-items:center}
+.logo span{background:var(--az);color:#000;border-radius:7px;padding:0 9px}
+#buscar{flex:1;max-width:580px;margin:0 auto;border-radius:8px;padding:9px 18px}
+.av{width:36px;height:36px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;flex-shrink:0;color:#fff}
+.cuerpo{display:flex;align-items:flex-start}
+aside.menu{width:230px;flex-shrink:0;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto;padding:8px 12px}
+.menu button{display:flex;width:100%;gap:18px;background:none;border-radius:10px;font-weight:400;padding:9px 12px;text-align:left}
+.menu button:hover{background:var(--s2)}.menu button[aria-current]{background:var(--s2);font-weight:700}
+.menu b{margin-left:auto;font-size:12px;color:var(--gr)}
+.menu h4{margin:14px 12px 4px;border-top:1px solid var(--s3);padding-top:12px}
+.cerrado aside.menu{display:none}
+main{flex:1;min-width:0;padding:8px 24px 40px}
+h2{margin:6px 0 12px}h3{margin:0 0 10px;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border-radius:8px;padding:6px 12px}.chips button[aria-pressed=true]{background:var(--tx);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+.caja{background:var(--s1);border-radius:12px;padding:16px;min-width:0}
+.kpi strong{display:block;font-size:28px}.kpi small,.gr{color:var(--gr)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}
+.pila{display:grid;gap:16px;min-width:0}
+.item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--s2)}
+.item:last-child{border:0}.item .cuerpo-item{flex:1;min-width:0}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.acc button{padding:5px 13px;font-size:13px}
+.tag{font-size:12px;font-weight:500;padding:2px 8px;border-radius:5px;background:var(--s2);white-space:nowrap}
+.ok{color:var(--ok)}.rev{color:var(--rev)}.mal{color:var(--mal)}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--s2);white-space:nowrap}
+th{color:var(--gr);font-weight:500}.n{text-align:right}
+tr[data-id]{cursor:pointer}tr[data-id]:hover{background:var(--s2)}
+.barras{display:flex;align-items:flex-end;gap:6px;height:170px}
+.barras div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:11px;color:var(--gr)}
+.barras i{display:block;background:var(--az);border-radius:4px 4px 0 0}
+.linea{height:8px;background:var(--s2);border-radius:4px;overflow:hidden;margin:4px 0 10px}.linea i{display:block;height:100%;background:var(--ok)}
+dialog{background:var(--s1);color:var(--tx);border:1px solid var(--s3);border-radius:14px;width:min(620px,94vw);padding:20px}
+dialog::backdrop{background:#201f3366}
+#aviso{position:fixed;bottom:20px;left:20px;background:var(--tx);color:#fff;padding:12px 18px;border-radius:8px;z-index:9}
+#aviso:empty{display:none}
+#campana{position:fixed;right:16px;top:56px;z-index:4;width:340px;background:var(--s2);border-radius:12px;padding:6px 16px}
+@media(max-width:1100px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){aside.menu{display:none}header .logo b{display:none}}
+/* editorial: líneas en vez de cajas, títulos serif en cursiva */
+h2,h3,.logo b,.kpi strong,.portada p{font-weight:700;letter-spacing:-.01em}
+h2{font-size:26px}h3{font-size:18px}
+.logo b{font-size:22px}.logo span{border-radius:50%;padding:0 10px}
+header,aside.menu{background:#fff}header{border-bottom:1px solid var(--s2);height:64px}aside.menu{top:64px;height:calc(100vh - 64px);border-right:1px solid var(--s2)}
+.caja{padding:14px 0 6px;border-radius:0;border-top:1px solid var(--s3)}
+.kpi strong{font-size:32px;line-height:1.25}
+.cols{gap:40px}.pila{gap:28px}main{padding:16px 36px 48px}
+.portada{border-radius:16px;padding:26px 32px;margin-bottom:22px;color:#fff;background:radial-gradient(70% 120% at 55% 0,#2fbf9a 0,transparent 65%),linear-gradient(#0d2a42,#070d1c)}
+.portada p{font-size:36px;line-height:1.1;margin:0}.portada span{color:#d6dbe8}
+.sel{position:relative;display:inline-block;margin:0 10px 14px 0;vertical-align:top}
+.sel summary{cursor:pointer;background:var(--s2);border-radius:8px;padding:7px 14px;list-style:none}.sel summary::after{content:" ▾"}
+.pop{position:absolute;z-index:2;width:270px;margin-top:6px;background:#fff;border:1px solid var(--s3);border-radius:10px;padding:8px;box-shadow:0 8px 24px #201f3322}
+.pop input{width:100%;margin-bottom:6px}.ops{max-height:240px;overflow:auto}
+.ops button{display:flex;justify-content:space-between;width:100%;background:none;font-weight:400;padding:7px 10px}.ops button[aria-pressed=true]{background:var(--s2);font-weight:700}.ops button span{color:var(--gr)}
+.ops button[hidden]{display:none}button:disabled{opacity:.4;cursor:default}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:28px 40px}@media(max-width:700px){.dos{grid-template-columns:minmax(0,1fr)}}
+.graf{display:flex;align-items:flex-end;gap:12px;height:160px}.graf div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--gr)}
+.graf b{color:var(--tx);font-weight:600}.graf i{display:block;width:min(48px,100%);background:#6d55d4;border-radius:4px 4px 0 0;margin:3px 0}
+.fila{display:grid;grid-template-columns:140px 1fr 28px;gap:10px;align-items:center;padding:6px 0}.fila i{display:block;height:14px;background:#6d55d4;border-radius:0 4px 4px 0}
+.lin{width:100%;height:auto;display:block}.lin line{stroke:var(--s3)}.lin polyline{fill:none;stroke:#6d55d4;stroke-width:2;stroke-linejoin:round}
+.lin polygon{fill:#6d55d41f}.lin circle{fill:#6d55d4;stroke:#fff;stroke-width:2}.lin text{font-size:12px;fill:var(--gr);text-anchor:middle}.lin text.v{fill:var(--tx);font-weight:600}
+.pastel{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.dona{width:170px;height:170px;border-radius:50%;-webkit-mask:radial-gradient(circle,#0000 52px,#000 53px);mask:radial-gradient(circle,#0000 52px,#000 53px)}
+.pastel ul{list-style:none;margin:0;padding:0;flex:1;min-width:210px}.pastel li{display:grid;grid-template-columns:12px 1fr auto 40px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--s2)}
+.pastel li i{width:12px;height:12px;border-radius:3px}.pastel li span{text-align:right}
+</style>
+</head>
+<body>
+<header>
+  <button data-acc="menu" aria-label="Menú"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="logo"><span>C</span><b>Cuadra</b></div>
+  <input id="buscar" type="search" placeholder="Buscar orden, cliente o pagador" aria-label="Buscar">
+  <button data-acc="nueva">+ Nueva orden</button>
+  <button data-acc="campana" aria-label="Notificaciones"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></svg> <span id="nnotif"></span></button>
+  <select id="rol" aria-label="Ver como"><option value="analista">Analista</option><option value="admin" selected>Admin del comercio</option><option value="auditor">Auditor</option><option value="plataforma">Admin de plataforma</option></select>
+</header>
+<div id="campana" hidden></div>
+<div class="cuerpo"><aside class="menu" id="menu"></aside><main id="vista"></main></div>
+<dialog id="modal"></dialog>
+<div id="aviso" role="status"></div>
+
+<script>
+// Maqueta desechable con datos inventados. Permisos reales van en backend.
+function jaroWinkler(a,b){
+  if(a===b) return 1;
+  if(!a||!b) return 0;
+  const alc=Math.max(0,Math.floor(Math.max(a.length,b.length)/2)-1), ma=[], mb=[];
+  let m=0;
+  for(let i=0;i<a.length;i++)
+    for(let j=Math.max(0,i-alc);j<Math.min(b.length,i+alc+1);j++)
+      if(!mb[j]&&a[i]===b[j]){ma[i]=mb[j]=true;m++;break}
+  if(!m) return 0;
+  const x=[...a].filter((_,i)=>ma[i]), y=[...b].filter((_,i)=>mb[i]);
+  const t=x.filter((c,i)=>c!==y[i]).length/2;
+  const jaro=(m/a.length+m/b.length+(m-t)/m)/3;
+  let p=0; while(p<4&&a[p]&&a[p]===b[p]) p++;
+  return jaro+p*0.1*(1-jaro);
+}
+console.assert(Math.abs(jaroWinkler('MARTHA','MARHTA')-0.961)<0.001,'jaroWinkler');
+
+const reglas={auto:0.95,agente:0.70,tolerancia:1.5,dias:3};
+const nombres=['Juan Pérez','Ana Gómez','Luis Díaz','Marta Ruiz','Carlos Núñez','Sofía Herrera','Pedro Castillo','Elena Vargas','Diego Morales','Lucía Fernández','Andrés Rojas','Paola Medina','Jorge Salazar','Camila Torres','Raúl Jiménez'];
+const montos=[50,30,20,80,125,44.5,210,18.75,96,340,62,155];
+const canales=['Pasarela Web','Banco A','Banco B','Pasarela Móvil','Banco C','Banco D','Billetera','Banco E','Banco F'];
+const casos={3:'comision',7:'typo',11:'sindinero',14:'duplicado',17:'webhook',21:'tercero',26:'comision',29:'typo',33:'faltante',38:'typo',41:'sindinero',44:'comision',49:'tercero',52:'webhook',55:'comision',58:'typo',63:'duplicado',66:'comision',69:'typo'};
+const limpio=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const malEscrito=n=>{const l=limpio(n);return l.slice(0,-3)+l.slice(-2,-1)+l.slice(-3,-2)+l.slice(-1)};
+
+const ordenes=Array.from({length:72},(_,i)=>{
+  const o={id:101+i,cliente:nombres[(i*7)%nombres.length],monto:montos[(i*5)%montos.length],dia:1+Math.floor(i/3.3),canal:canales[i%canales.length],caso:casos[i]||'limpio',notas:[]};
+  o.ref=o.canal.startsWith('Pasarela')&&o.caso!=='tercero';
+  o.pagador=o.caso==='typo'?malEscrito(o.cliente):o.caso==='tercero'?'INVERSIONES KM SRL':limpio(o.cliente);
+  o.banco=o.caso==='sindinero'?0:o.monto-(o.caso==='comision'?1:o.caso==='faltante'?10:0);
+  o.extra=o.caso==='duplicado'?o.monto:0;
+  o.desfase=o.caso==='tercero'?2:o.caso==='typo'||o.caso==='comision'?1:0;
+  return o;
+});
+const sueltas=[];
+
+function analizar(o){
+  if(!o.banco) return {p:0,s:[]};
+  const dif=+(o.monto-o.banco).toFixed(2);
+  const monto=dif===0?1:dif>0&&dif<=reglas.tolerancia?0.8:0;
+  const fecha=o.desfase<=reglas.dias?1-o.desfase/10:0;
+  const nombre=jaroWinkler(limpio(o.cliente),o.pagador);
+  return {p:o.ref&&dif===0?1:0.45*monto+0.35*nombre+0.2*fecha,s:[
+    ['Referencia',o.ref?'Orden #'+o.id:'No viene',o.ref?1:0],
+    ['Monto',dif===0?'Igual':(dif>0?'Faltan ':'Sobran ')+dinero(Math.abs(dif)),monto],
+    ['Fecha',o.desfase+' días de diferencia',fecha],
+    ['Nombre',esc(o.pagador)+' contra '+esc(limpio(o.cliente)),nombre]]};
+}
+function estado(o){
+  if(o.decision) return o.decision==='Aprobado'?['ok','Aprobado']:['mal','Rechazado'];
+  if(o.caso==='sindinero') return ['mal','Sin dinero'];
+  if(o.caso==='duplicado') return ['mal','Cobro duplicado'];
+  if(o.caso==='webhook') return ['rev','Webhook perdido'];
+  const p=analizar(o).p;
+  return p>=reglas.auto?['ok','Cuadra solo']:p>=reglas.agente?['rev','Por revisar']:['mal','Sin cruce'];
+}
+const porque={
+  sindinero:'No hay ningún ingreso por ese monto en ningún canal. Sugiero confirmar con el cliente antes de entregar.',
+  duplicado:'Hay dos cobros y solo existe una orden. Sugiero reembolsar el segundo.',
+  webhook:'El dinero entró pero la orden sigue pendiente porque el webhook no llegó. Sugiero marcarla pagada.',
+  tercero:'Monto y fecha coinciden, pero paga una empresa con otro nombre. Sugiero pedir comprobante.',
+  comision:'Nombre y fecha coinciden. Falta $1.00, igual a la comisión del banco. Sugiero aprobar.',
+  faltante:'Faltan $10.00, más que la tolerancia. Puede ser pago parcial. Sugiero no aprobar.',
+  typo:'Nombre con letras cambiadas, monto igual y fecha cercana. Sugiero aprobar.',
+  limpio:'Las reglas no alcanzan el umbral. Revisa las señales antes de decidir.'};
+
+const dinero=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fecha=d=>String(d).padStart(2,'0')+'/12';
+const color=()=>'#4b4870';
+const av=n=>`<span class="av" style="background:${color(n)}">${esc(n.split(' ').map(p=>p[0]).slice(0,2).join(''))}</span>`;
+const tag=([c,t])=>`<span class="tag ${c}">${t}</span>`;
+const tabla=(cab,filas)=>`<div class="scroll"><table><tr>${cab.map(c=>`<th>${c}</th>`).join('')}</tr>${filas.map(f=>`<tr>${f.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const caja=(t,x)=>`<section class="caja"><h3>${t}</h3>${x}</section>`;
+const suma=(l,f)=>l.reduce((t,o)=>t+f(o),0);
+
+const filtros={Todas:()=>true,Cuadran:o=>estado(o)[0]==='ok','Por revisar':o=>estado(o)[0]==='rev',Problemas:o=>estado(o)[0]==='mal'};
+const pendientes=()=>ordenes.filter(o=>!o.decision&&estado(o)[0]!=='ok');
+let vista='Inicio', filtro='Todas', canal='Todos los canales', buscar='', pagina=0;
+const rolActual=()=>document.getElementById('rol').value;
+const puede=()=>['analista','admin'].includes(rolActual());
+const quien=()=>({analista:'Carlos Núñez',admin:'Sofía Herrera',auditor:'Elena Vargas',plataforma:'Root'})[rolActual()];
+const auditoria=[['23/12 09:14','Agente IA','Propuso cruce de la orden #108'],['23/12 08:00','Sistema','Importó 24 líneas de Banco B'],['22/12 18:02','Sofía Herrera','Cambió tolerancia a $1.50'],['22/12 17:40','Carlos Núñez','Rechazó cruce de la orden #134']];
+const anotar=t=>auditoria.unshift(['Ahora',quien(),esc(t)]);
+
+const lista=l=>l.filter(o=>canal==='Todos los canales'||o.canal===canal).filter(o=>limpio(o.id+' '+o.cliente+' '+o.pagador).includes(limpio(buscar)));
+const excepcion=o=>`<div class="item">${av(o.cliente)}<div class="cuerpo-item"><b>${esc(o.cliente)}</b> <span class="gr">orden #${o.id}, ${dinero(o.monto)}, ${fecha(o.dia)}, ${o.canal}</span> ${tag(estado(o))}
+  <div>${porque[o.caso]}</div><div class="acc">${puede()?`${o.banco?`<button class="az" data-acc="Aprobado" data-n="${o.id}">Aprobar</button>`:''}<button data-acc="Rechazado" data-n="${o.id}">Rechazar</button>`:''}<button data-acc="ver" data-n="${o.id}">Ver detalle</button></div></div></div>`;
+const vacio='<p class="gr">No hay nada pendiente con este filtro.</p>';
+const chipsCanal=()=>`<details class="sel"><summary>Canal: <b>${canal}</b></summary><div class="pop"><input type="search" data-buscacanal placeholder="Buscar canal" aria-label="Buscar canal"><div class="ops">${['Todos los canales',...canales].map(c=>`<button data-acc="canal" data-n="${c}" aria-pressed="${c===canal}">${c}<span>${c==='Todos los canales'?ordenes.length:ordenes.filter(o=>o.canal===c).length}</span></button>`).join('')}</div></div></details>`;
+const deCanal=()=>ordenes.filter(o=>canal==='Todos los canales'||o.canal===canal);
+const sueltasVisibles=()=>canal==='Todos los canales'?sueltas:[];
+const kpi=(t,v,s,k='')=>`<div class="caja kpi"><small>${t}</small><strong class="${k}">${v}</strong><small>${s}</small></div>`;
+const barras=()=>{const d=Array.from({length:22},(_,i)=>suma(deCanal().filter(o=>o.dia===i+1),o=>o.banco+o.extra)); 
+  return linea(d.map((v,i)=>[String(i+1),v]),dinero,{area:true,cada:3,ancho:1100})};
+const porCanal=()=>canales.map(c=>{const l=ordenes.filter(o=>o.canal===c), ok=l.filter(filtros.Cuadran).length;return `<div>${c} <span class="gr">${ok} de ${l.length} cuadran</span><div class="linea"><i style="width:${ok/l.length*100}%"></i></div></div>`}).join('');
+const actividad=n=>auditoria.slice(0,n).map(a=>`<div class="item">${av(a[1])}<div><b>${a[1]}</b> <span class="gr">${a[0]}</span><div>${a[2]}</div></div></div>`).join('');
+function cuadre(){
+  const l=deCanal(), vend=suma(l,o=>o.monto), falta=suma(l,o=>o.banco?0:o.monto), dif=suma(l,o=>o.banco?o.monto-o.banco:0), extra=suma(l,o=>o.extra), sin=suma(sueltasVisibles(),s=>s.monto);
+  const banco=suma(l,o=>o.banco+o.extra)+sin;
+  console.assert(Math.abs(vend-falta-dif+extra+sin-banco)<0.001,'el cuadre no suma');
+  return tabla(['Concepto','Monto'],[['Vendido según órdenes',dinero(vend)],['Menos dinero que nunca llegó',dinero(falta)],['Menos comisiones y faltantes',dinero(dif)],['Más cobros duplicados',dinero(extra)],['Más ingresos sin orden',dinero(sin)],['<b>Entró al banco</b>','<b>'+dinero(banco)+'</b>']]);
+}
+
+const paginas=n=>`<div class="acc"><button data-acc="pag" data-n="-1" ${pagina?'':'disabled'}>Anterior</button><button data-acc="pag" data-n="1" ${(pagina+1)*15<n?'':'disabled'}>Siguiente</button><span class="gr">${n?pagina*15+1:0} a ${Math.min(n,pagina*15+15)} de ${n}</span></div>`;
+const columnas=(datos,fmt)=>{const max=Math.max(1,...datos.map(d=>d[1]));return `<div class="graf">${datos.map(([t,v])=>`<div title="${t}: ${fmt(v)}"><b>${fmt(v)}</b><i style="height:${v/max*110}px"></i><span>${t}</span></div>`).join('')}</div>`};
+const linea=(datos,fmt,{area=false,cada=1,ancho=600}={})=>{
+  const max=Math.max(1,...datos.map(d=>d[1]))*1.15, x=i=>24+i*(ancho-48)/(datos.length-1), y=v=>150-v/max*135;
+  const pts=datos.map((d,i)=>x(i)+','+y(d[1])).join(' ');
+  return `<svg class="lin" viewBox="0 0 ${ancho} 175" role="img" aria-label="${datos.map(d=>d[0]+': '+fmt(d[1])).join(', ')}">
+  <line x1="0" y1="150" x2="${ancho}" y2="150"/>${area?`<polygon points="${x(0)},150 ${pts} ${x(datos.length-1)},150"/>`:''}<polyline points="${pts}"/>
+  ${datos.map(([t,v],i)=>`<g><title>${t}: ${fmt(v)}</title><circle cx="${x(i)}" cy="${y(v)}" r="4.5"/>${cada===1?`<text class="v" x="${x(i)}" y="${y(v)-10}">${fmt(v)}</text>`:''}${i%cada===0?`<text x="${x(i)}" y="168">${t}</text>`:''}</g>`).join('')}</svg>`};
+const pastel=(datos,fmt)=>{const total=datos.reduce((t,d)=>t+d[1],0)||1;let ac=0;
+  const tramos=datos.map(([,v,c])=>`${c} ${ac/total*100}% ${(ac+=v)/total*100}%`).join(',');
+  return `<div class="pastel"><div class="dona" aria-hidden="true" style="background:conic-gradient(${tramos})"></div><ul>${datos.map(([t,v,c])=>`<li><i style="background:${c}"></i>${t}<b>${fmt(v)}</b><span class="gr">${Math.round(v/total*100)}%</span></li>`).join('')}</ul></div>`};
+const porTipo=()=>[['Pasarelas','Pasarela','#6d55d4'],['Bancos','Banco','#0f8f7a'],['Billetera','Billetera','#c2620c']].map(([t,p,c])=>[t,suma(ordenes.filter(o=>o.canal.startsWith(p)),o=>o.banco+o.extra),c]);
+const horizontales=datos=>{const max=Math.max(1,...datos.map(d=>d[1]));return datos.map(([t,v])=>`<div class="fila" title="${t}: ${v}"><span>${t}</span><div><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join('')||vacio};
+const HOY=23;
+const antiguedad=l=>[['0 a 2 días',0,2],['3 a 7 días',3,7],['Más de 7 días',8,99]].map(([t,a,b])=>[t,l.filter(o=>HOY-o.dia>=a&&HOY-o.dia<=b).length]);
+const semanas=()=>[['1 al 7',1,7],['8 al 14',8,14],['15 al 21',15,21],['22 al 23',22,23]].map(([t,a,b])=>{const l=ordenes.filter(o=>o.dia>=a&&o.dia<=b);return [t,Math.round(l.filter(filtros.Cuadran).length/(l.length||1)*100)]});
+const causas=()=>Object.entries(pendientes().reduce((m,o)=>(m[estado(o)[1]]=(m[estado(o)[1]]||0)+1,m),{})).sort((a,b)=>b[1]-a[1]);
+const pct=v=>v+'%';
+const vistas={
+  Inicio:()=>{const p=lista(pendientes()), l=deCanal(), ok=l.filter(filtros.Cuadran).length, pend=l.filter(o=>pendientes().includes(o));
+    return `<div class="portada"><p>Tienda Norte</p><span>Diciembre 2026. ${pendientes().length} pagos esperan tu decisión.</span></div>${chipsCanal()}<div class="kpis">${kpi('Conciliado',Math.round(ok/(l.length||1)*100)+'%',(ok-l.filter(o=>o.decision==='Aprobado').length)+' solas, '+l.filter(o=>o.decision==='Aprobado').length+' con ayuda humana','ok')}${kpi('Entró al banco',dinero(suma(l,o=>o.banco+o.extra)+suma(sueltasVisibles(),s=>s.monto)),'diciembre 2026')}${kpi('Dinero sin explicar',dinero(suma(pend,o=>o.monto)),'en órdenes pendientes','mal')}${kpi('Pendientes',pend.length,'órdenes por decidir','rev')}${kpi('Excepción más antigua',pend.length?Math.max(...pend.map(o=>HOY-o.dia))+' días':'Ninguna','sin resolver')}</div>
+    <div class="cols"><div class="pila">${caja('Ingresos por día',barras())}${caja('Necesitan tu decisión',p.slice(0,8).map(excepcion).join('')||vacio)}</div>
+    <div class="pila">${caja('Cuadre del mes',cuadre())}${caja('Por canal','<div style="max-height:230px;overflow:auto">'+porCanal()+'</div>')}${caja('Actividad',actividad(5))}</div></div>`},
+  Transacciones:()=>`<div class="chips">${Object.keys(filtros).map(f=>`<button data-acc="filtro" data-n="${f}" aria-pressed="${f===filtro}">${f} (${ordenes.filter(filtros[f]).length})</button>`).join('')}<button data-acc="exportar">Exportar CSV</button></div>${chipsCanal()}
+    <section class="caja">${tabla(['Orden','Fecha','Cliente','Debe','Canal','Pagador en banco','Entró','Puntaje','Estado'],[]).replace('</table>',lista(ordenes.filter(filtros[filtro])).slice(pagina*15,pagina*15+15).map(o=>`<tr data-acc="ver" data-n="${o.id}" data-id="${o.id}" tabindex="0"><td>#${o.id}</td><td>${fecha(o.dia)}</td><td>${esc(o.cliente)}</td><td class="n">${dinero(o.monto)}</td><td>${o.canal}</td><td>${o.banco?esc(o.pagador):'Sin línea'}</td><td class="n">${o.banco?dinero(o.banco+o.extra):''}</td><td class="n">${o.banco?analizar(o).p.toFixed(2):''}</td><td>${tag(estado(o))}</td></tr>`).join('')+'</table>')}${paginas(lista(ordenes.filter(filtros[filtro])).length)}</section>`,
+  Excepciones:()=>`<h2>Excepciones</h2>${chipsCanal()}${caja('Antigüedad de lo pendiente',columnas(antiguedad(lista(pendientes())),v=>v))}<section class="caja">${lista(pendientes()).map(excepcion).join('')||vacio}</section>`,
+  Importar:()=>`<h2>Importar estado de cuenta</h2><div class="cols"><div class="pila">
+    ${caja('Subir CSV',`<p class="gr">Columnas: fecha (día del mes), descripción, monto. Se cruza contra las órdenes sin dinero.</p><div class="acc"><input type="file" id="archivo" accept=".csv" aria-label="Archivo CSV"><button data-acc="ejemplo">Probar con un ejemplo</button></div>`)}
+    ${caja('Ingresos sin orden',sueltas.length?tabla(['Fecha','Descripción','Monto'],sueltas.map(s=>[fecha(s.dia),esc(s.desc),dinero(s.monto)])):'<p class="gr">Aún no hay. Importa el ejemplo para ver uno.</p>')}</div>
+    ${caja('Historial',tabla(['Fuente','Archivo','Líneas'],[['Banco B','estado_dic.xlsx',24],['Banco A','movimientos.csv',23],['Pasarela','webhooks del día',24]]))}</div>`,
+  'Métricas':()=>`<h2>Métricas</h2><div class="dos">
+    ${caja('Conciliado por semana',linea(semanas(),pct))}
+    ${caja('Excepciones abiertas por causa',horizontales(causas()))}
+    ${caja('Propuestas del agente aprobadas',linea([['1 al 7',71],['8 al 14',76],['15 al 21',84],['22 al 23',86]],pct)+'<p class="gr">Datos simulados. Sirve para saber si la IA acierta.</p>')}
+    ${caja('Costo del agente por día (simulado)',columnas([['17',.08],['18',.11],['19',.07],['20',.09],['21',.19],['22',.05],['23',.10]],dinero)+'<p class="gr">Total del mes: $2.10</p>')}
+    ${caja('Resultado del cruce',pastel([['Cuadran','var(--ok)'],['Por revisar','#d99a00'],['Problemas','var(--mal)']].map(([n,c])=>[n,ordenes.filter(filtros[n]).length,c]),v=>v+' órdenes'))}
+    ${caja('Dinero recibido por tipo de canal',pastel(porTipo(),dinero))}
+    ${caja('Por canal',porCanal())}</div>`,
+  Reglas:()=>`<h2>Reglas de cruce</h2><section class="caja"><p class="gr">Al cambiar un valor se recalculan todos los estados.</p>${tabla(['Regla','Valor'],[['auto','Cuadrar solo desde este puntaje',0.01],['agente','Mandar al agente desde este puntaje',0.01],['tolerancia','Faltante aceptado ($)',0.5],['dias','Días de margen',1]].map(([k,t,s])=>[t,`<input type="number" min="0" step="${s}" value="${reglas[k]}" data-regla="${k}" aria-label="${t}">`]))}</section>`,
+  Usuarios:()=>`<h2>Usuarios y roles</h2><div class="cols">${caja('Equipo',[['Sofía Herrera','Admin del comercio'],['Carlos Núñez','Analista'],['Elena Vargas','Auditor']].map(u=>`<div class="item">${av(u[0])}<div><b>${u[0]}</b><div class="gr">${u[1]}</div></div></div>`).join(''))}${caja('Permisos',tabla(['Acción','Analista','Admin','Auditor'],[['Ver órdenes','Sí','Sí','Sí'],['Importar y aprobar','Sí','Sí','No'],['Reglas y usuarios','No','Sí','No'],['Auditoría','No','Sí','Sí']]))}</div>`,
+  'Auditoría':()=>`<h2>Auditoría</h2><section class="caja">${actividad(50)}</section>`,
+  Comercios:()=>`<h2>Comercios</h2><section class="caja">${tabla(['Comercio','Usuarios','Líneas al mes','Plan'],[['Tienda Norte',3,1240,'Pro'],['Café Sur',2,310,'Básico'],['Librería Este',1,0,'Básico']])}<p class="gr">Este rol no ve órdenes ni montos.</p></section>`,
+  Salud:()=>`<h2>Salud del sistema</h2><div class="kpis">${kpi('Disponibilidad','99.92%','objetivo 99.9%','ok')}${kpi('Latencia p95','180 ms','objetivo 300 ms','ok')}${kpi('Errores','0.4%','objetivo 1%','ok')}${kpi('Webhooks en cola','37','objetivo 20','rev')}</div>`
+};
+const icono={'Inicio':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>','Transacciones':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>','Excepciones':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>','Importar':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></svg>','Métricas':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-11"/></svg>','Reglas':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>','Usuarios':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/></svg>','Auditoría':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>','Comercios':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l2-5h12l2 5zM5 9v11h14V9M10 20v-6h4v6"/></svg>','Salud':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>'};
+const permisos={analista:['Inicio','Transacciones','Excepciones','Importar','Métricas'],admin:['Inicio','Transacciones','Excepciones','Importar','Métricas','Reglas','Usuarios','Auditoría'],auditor:['Inicio','Transacciones','Excepciones','Métricas','Auditoría'],plataforma:['Comercios','Salud']};
+
+const $=id=>document.getElementById(id);
+function pintar(){
+  const rol=rolActual(), op=permisos[rol];
+  if(!op.includes(vista)) vista=op[0];
+  const pl=rol==='plataforma';
+  $('menu').innerHTML=op.map(v=>`<button data-acc="ir" data-n="${v}" ${v===vista?'aria-current="page"':''}>${icono[v]}${v}${v==='Excepciones'?`<b>${pendientes().length}</b>`:''}</button>`).join('')+
+    (pl?'':`<h4>Canales</h4>${[...canales].sort((x,y)=>pendientes().filter(o=>o.canal===y).length-pendientes().filter(o=>o.canal===x).length).slice(0,4).map(c=>`<button data-acc="vercanal" data-n="${c}">${av(c)}${c}<b>${pendientes().filter(o=>o.canal===c).length}</b></button>`).join('')}<button data-acc="ir" data-n="Transacciones">Ver los ${canales.length} canales</button>`);
+  $('vista').innerHTML=vistas[vista]();
+  $('nnotif').textContent=pl?1:pendientes().length;
+  $('campana').innerHTML=pl?'<p>Cola de webhooks atrasada</p>':pendientes().slice(0,5).map(o=>`<div class="item"><div><b class="${estado(o)[0]}">${estado(o)[1]}</b><div>Orden #${o.id}, ${esc(o.cliente)}</div></div></div>`).join('')||'<p>Sin avisos</p>';
+  for(const s of ['[data-acc=nueva]','#buscar']) document.querySelector(s).style.visibility=pl||(s!=='#buscar'&&!puede())?'hidden':'visible';
+}
+function detalle(o){
+  const a=analizar(o);
+  $('modal').innerHTML=`<h3>Orden #${o.id}, ${esc(o.cliente)} ${tag(estado(o))}</h3><p class="gr">${dinero(o.monto)} por ${o.canal}, ${fecha(o.dia)}</p>
+   ${a.s.length?tabla(['Señal','Detalle','Puntos'],[...a.s.map(s=>[s[0],s[1],s[2].toFixed(2)]),['<b>Total</b>','','<b>'+a.p.toFixed(2)+'</b>']]):''}
+   <p>${estado(o)[0]==='ok'?'Sin observaciones.':porque[o.caso]}</p>
+   ${o.notas.map(n=>`<div class="item">${av(n[0])}<div><b>${n[0]}</b><div>${esc(n[1])}</div></div></div>`).join('')}
+   ${puede()?`<div class="acc"><input id="nota" placeholder="Agregar comentario" aria-label="Comentario"><button data-acc="comentar" data-n="${o.id}">Comentar</button>${!o.decision&&estado(o)[0]!=='ok'?`${o.banco?`<button class="az" data-acc="Aprobado" data-n="${o.id}">Aprobar</button>`:''}<button data-acc="Rechazado" data-n="${o.id}">Rechazar</button>`:''}</div>`:''}
+   <div class="acc"><button data-acc="cerrar">Cerrar</button></div>`;
+  if(!$('modal').open) $('modal').showModal();
+}
+function avisar(t){$('aviso').textContent=t;clearTimeout(avisar.t);avisar.t=setTimeout(()=>$('aviso').textContent='',3500)}
+function importar(texto){
+  let cruzadas=0, nuevas=0, malas=0;
+  for(const linea of texto.split(/\r?\n/).filter(l=>l.trim()&&!/^fecha/i.test(l))){
+    const [d,desc,m]=linea.split(','), dia=parseInt(d,10), monto=Number(m);
+    if(!(dia>=1&&dia<=31&&desc&&monto>0)){malas++;continue}
+    const pagador=limpio(desc);
+    const mejor=ordenes.filter(o=>!o.banco).map(o=>{const c={...o,banco:monto,pagador,desfase:Math.abs(dia-o.dia)};return [analizar(c).p,o,c]}).sort((a,b)=>b[0]-a[0])[0];
+    if(mejor&&mejor[0]>=reglas.agente){Object.assign(mejor[1],{banco:monto,pagador,desfase:mejor[2].desfase,caso:'limpio'});cruzadas++}
+    else{sueltas.push({dia,desc,monto});nuevas++}
+  }
+  anotar(`Importó CSV: ${cruzadas} cruzadas, ${nuevas} sin orden, ${malas} inválidas`);
+  pintar();avisar(`${cruzadas} cruzadas, ${nuevas} sin orden, ${malas} líneas inválidas`);
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-acc]');
+  if(!t) return;
+  const {acc,n}=t.dataset, o=ordenes.find(x=>x.id===+n);
+  if(acc==='menu') return document.body.classList.toggle('cerrado');
+  if(acc==='campana') return $('campana').hidden=!$('campana').hidden;
+  if(acc==='cerrar') return $('modal').close();
+  if(acc==='ver') return detalle(o);
+  if(acc==='pag') pagina+=+n; else pagina=0;
+  if(acc==='ir') vista=n;
+  if(acc==='filtro') filtro=n;
+  if(acc==='canal') canal=n;
+  if(acc==='vercanal'){canal=n;vista='Transacciones'}
+  if(acc==='Aprobado'||acc==='Rechazado'){o.decision=acc;anotar(`${acc}: orden #${o.id}`);$('modal').close();avisar(`Orden #${o.id}: ${acc.toLowerCase()}`)}
+  if(acc==='comentar'){const x=$('nota').value.trim();if(x){o.notas.push([quien(),x]);anotar('Comentó la orden #'+o.id);detalle(o)}return}
+  if(acc==='nueva'){$('modal').innerHTML=`<h3>Nueva orden</h3><form id="form" class="acc"><input name="cliente" required placeholder="Cliente" aria-label="Cliente"><input name="monto" required type="number" min="0.01" step="0.01" placeholder="Monto" aria-label="Monto"><select name="canal" aria-label="Canal">${canales.map(c=>`<option>${c}</option>`).join('')}</select><button class="az">Crear orden</button><button type="button" data-acc="cerrar">Cancelar</button></form>`;return $('modal').showModal()}
+  if(acc==='exportar'){
+    const celda=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';
+    const csv=[['orden','cliente','monto','canal','estado'],...ordenes.map(x=>[x.id,x.cliente,x.monto,x.canal,estado(x)[1]])].map(f=>f.map(celda).join(',')).join('\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='conciliacion.csv';a.click();return avisar('CSV descargado');
+  }
+  if(acc==='ejemplo'){const s=ordenes.filter(x=>!x.banco).slice(0,2);return importar([...s.map(x=>`${x.dia},${limpio(x.cliente)},${x.monto}`),'22,DEPOSITO EN VENTANILLA,75'].join('\n'))}
+  pintar();
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=new FormData(e.target), cliente=f.get('cliente').trim(), monto=+f.get('monto');
+  if(!cliente||!(monto>0)) return;
+  const id=ordenes[ordenes.length-1].id+1;
+  ordenes.push({id,cliente,monto,dia:23,canal:f.get('canal'),caso:'sindinero',notas:[],ref:false,pagador:'',banco:0,extra:0,desfase:0});
+  anotar('Creó la orden #'+id);$('modal').close();pintar();avisar('Orden #'+id+' creada, esperando el pago');
+});
+document.addEventListener('input',e=>{if(e.target.matches('[data-buscacanal]')) for(const x of e.target.nextElementSibling.children) x.hidden=!limpio(x.dataset.n).includes(limpio(e.target.value))});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.id) e.target.click()});
+$('buscar').oninput=e=>{buscar=e.target.value;pagina=0;if(!['Inicio','Excepciones','Transacciones'].includes(vista)) vista='Transacciones';pintar()};
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='rol'){$('campana').hidden=true;pintar()}
+  if(t.id==='archivo'&&t.files[0]) importar(await t.files[0].text());
+  if(t.dataset.regla&&t.value!==''){reglas[t.dataset.regla]=+t.value;anotar(`Cambió la regla ${t.dataset.regla} a ${t.value}`);pintar()}
+});
+pintar();
+</script>
+</body>
+</html>

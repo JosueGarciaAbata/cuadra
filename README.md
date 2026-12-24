@@ -6,8 +6,6 @@ Un comercio vende por pasarelas, bancos y billeteras, y lo que llega no coincide
 cobros duplicados, confirmaciones perdidas, pagos a nombre de terceros. Cuadra cruza órdenes con movimientos,
 explica cada diferencia y deja las excepciones en una cola con auditoría.
 
-> Proyecto personal de portafolio. **Todos los datos son inventados.**
-
 ![Inicio](docs/capturas/02-inicio.png)
 
 ## Qué hace

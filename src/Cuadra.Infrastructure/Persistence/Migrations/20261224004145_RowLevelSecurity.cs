@@ -43,13 +43,17 @@ namespace Cuadra.Infrastructure.Persistence.Migrations
                   as 'select id from merchants order by id';
                 revoke all on function merchant_ids() from public;
                 grant execute on function merchant_ids() to cuadra_app;
+                -- ALTER ROLE takes no parameters, format(%L) quotes the value safely; only the owner may call this
+                create function set_app_password(p text) returns void language plpgsql
+                  as $f$ begin execute format('alter role cuadra_app login password %L', p); end $f$;
+                revoke all on function set_app_password(text) from public;
                 """);
         }
 
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.Sql("drop function if exists merchant_ids(); drop policy if exists login_lookup on users;");
+            migrationBuilder.Sql("drop function if exists merchant_ids(); drop function if exists set_app_password(text); drop policy if exists login_lookup on users;");
             foreach (var table in Tenant.Append("merchants"))
                 migrationBuilder.Sql($"drop policy if exists tenant_isolation on {table}; alter table {table} disable row level security;");
         }

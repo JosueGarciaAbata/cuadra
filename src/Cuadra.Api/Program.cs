@@ -49,6 +49,4 @@ app.UseAuthorization();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapMetrics("/metrics");
 app.MapCuadra();
-app.Run();
-
-public partial class Program;
+await app.RunAsync();

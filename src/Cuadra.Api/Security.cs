@@ -86,7 +86,7 @@ public class ErrorMiddleware(RequestDelegate next, ILogger<ErrorMiddleware> logg
         Task Write(int status, string message)
         {
             http.Response.StatusCode = status;
-            return http.Response.WriteAsJsonAsync(new { error = message });
+            return http.Response.WriteAsJsonAsync(new { error = message }, http.RequestAborted);
         }
     }
 }

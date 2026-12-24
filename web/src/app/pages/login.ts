@@ -43,7 +43,7 @@ export class Login {
     this.api.login(email.trim(), password).subscribe({
       next: (session) => {
         this.auth.start(session);
-        this.router.navigateByUrl('/inicio');
+        void this.router.navigateByUrl('/inicio');
       },
       error: (e) => {
         this.busy.set(false);

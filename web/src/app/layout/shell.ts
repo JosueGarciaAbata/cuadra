@@ -56,12 +56,12 @@ export class Shell {
 
   protected search(term: string) {
     this.ui.search.set(term);
-    if (!/^\/(inicio|excepciones|transacciones)/.test(this.router.url)) this.router.navigateByUrl('/transacciones');
+    if (!/^\/(inicio|excepciones|transacciones)/.test(this.router.url)) void this.router.navigateByUrl('/transacciones');
   }
 
   protected showChannel(name: string) {
     this.ui.channel.set(name);
-    this.router.navigateByUrl('/transacciones');
+    void this.router.navigateByUrl('/transacciones');
   }
 
   protected openNotice(id: number) {

@@ -21,8 +21,8 @@ public static class DemoData
 
     public static async Task SeedAsync(CuadraDbContext db, string password, TimeProvider clock)
     {
-        await SeedMerchantAsync(db, "Tienda Norte", "norte", 720, 9, password, clock, new Random(42));
-        await SeedMerchantAsync(db, "Café Sur", "sur", 90, 3, password, clock, new Random(7));
+        await SeedMerchantAsync(db, "Tienda Norte", "norte", 720, 9, password, clock, new Random(42)); // NOSONAR: repeatable fake data
+        await SeedMerchantAsync(db, "Café Sur", "sur", 90, 3, password, clock, new Random(7)); // NOSONAR: repeatable fake data
     }
 
     private static async Task SeedMerchantAsync(CuadraDbContext db, string name, string slug, int count, int channelCount,

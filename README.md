@@ -69,6 +69,23 @@ y `admin@sur.demo` para comprobar el aislamiento. Sin API key todo funciona, men
 El historial de decisiones y propuestas anteriores viene **sembrado** para que las gráficas tengan datos; las
 propuestas marcadas con el nombre del modelo son llamadas reales.
 
+## Resultados
+
+Con los datos de demo (720 órdenes):
+
+| Métrica | Valor |
+|---|---|
+| Órdenes conciliadas | 93% (620 por reglas, 52 con decisión humana) |
+| Excepciones pendientes | 36 |
+
+| Endpoint | p50 | p95 | Peticiones/s |
+|---|---|---|---|
+| Listado de órdenes | 12 ms | 20 ms | 707 |
+| Métricas | 36 ms | 53 ms | 264 |
+| Inicio (dashboard) | 61 ms | 299 ms | 105 |
+
+Medido en local con 300 peticiones por endpoint, 10 a la vez, sin errores (PC de 12 hilos).
+
 ## Calidad
 
 ```bash

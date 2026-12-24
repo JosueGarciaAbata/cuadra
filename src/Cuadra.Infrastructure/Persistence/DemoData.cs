@@ -71,7 +71,8 @@ public static class DemoData
         for (var i = 0; i < count; i++)
         {
             var number = 101 + i;
-            var date = today.AddDays(-27 + i * 28 / count);
+            var span = Math.Max(today.Day, 21); // stay inside the current month when it is old enough
+            var date = today.AddDays(1 - span + i * span / count);
             var channel = channels[random.Next(channels.Count)];
             var order = new Order
             {
@@ -113,7 +114,7 @@ public static class DemoData
             order.DecisionReason = approve ? "Verificado con el comprobante" : "El cliente no pagó";
             order.DecidedAt = decidedAt;
             Matching.Evaluate(order, rules);
-            var agreed = random.Next(100) < 70 + (27 - age) / 2;
+            var agreed = random.Next(100) < 70 + Math.Max(0, 27 - age) / 2;
             order.Proposals.Add(new Proposal
             {
                 MerchantId = id, Recommendation = agreed == approve ? "approve" : "reject",

@@ -1,13 +1,15 @@
 using Cuadra.Application;
 using Microsoft.Agents.AI;
 using Microsoft.Extensions.AI;
-using OpenAI.Chat;
+using OpenAI.Responses;
+
+#pragma warning disable OPENAI001 // the Responses client is still marked experimental
 
 namespace Cuadra.Infrastructure;
 
 public record OpenAiOptions(string? ApiKey, string Model, decimal InputPricePerMillion, decimal OutputPricePerMillion);
 
-/// <summary>Agent built with Microsoft Agent Framework over an OpenAI chat model.</summary>
+/// <summary>Agent built with Microsoft Agent Framework over the OpenAI Responses API (tools + reasoning).</summary>
 public class OpenAiAgentModel(OpenAiOptions options) : IAgentModel
 {
     private record Answer(string Recommendation, string Explanation, double Confidence);
@@ -20,7 +22,8 @@ public class OpenAiAgentModel(OpenAiOptions options) : IAgentModel
 
     public async Task<ModelAnswer> AskAsync(string instructions, string data, IReadOnlyList<AgentTool> tools, CancellationToken ct)
     {
-        var agent = new ChatClient(options.Model, options.ApiKey!).AsAIAgent(
+        var agent = new ResponsesClient(options.ApiKey!).AsAIAgent(
+            model: options.Model,
             instructions: instructions,
             name: "Conciliador",
             tools: tools.Select(t => (AITool)AIFunctionFactory.Create(t.Function, t.Name, t.Description)).ToList());

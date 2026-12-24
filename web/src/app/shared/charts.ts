@@ -36,13 +36,15 @@ export class LineChart {
   readonly area = input(false);
   readonly every = input(1);
   readonly width = input(600);
+  // long labels need room so the first and last are not clipped
+  private readonly pad = computed(() => (this.every() === 1 ? 48 : 24));
   protected readonly points = computed(() => {
     const data = this.data();
     const max = Math.max(1, ...data.map((d) => d.value)) * 1.15;
     return data.map((d, i) => ({
       label: d.label,
       text: this.format()(d.value),
-      x: data.length === 1 ? this.width() / 2 : 24 + (i * (this.width() - 48)) / (data.length - 1),
+      x: data.length === 1 ? this.width() / 2 : this.pad() + (i * (this.width() - 2 * this.pad())) / (data.length - 1),
       y: 150 - (d.value / max) * 135,
     }));
   });

@@ -37,7 +37,7 @@ public class AgentService(ICuadraDb db, IAgentModel model, TimeProvider clock, A
 
         var data = JsonSerializer.Serialize(new
         {
-            order = new { order.Number, order.Customer, order.Amount, order.Date, channel = order.Channel!.Name, status = order.Status.ToString(), webhookReceived = order.Confirmed },
+            order = new { order.Number, order.Customer, order.Amount, order.Date, channel = order.Channel!.Name, status = Label(order.Status), webhookReceived = order.Confirmed },
             payments = order.Allocations.Select(a => new { a.BankLine!.Date, a.BankLine.Description, a.Amount }),
             signals = first is null ? [] : Matching.Score(order, first.BankLine!, first.Amount, rules).Signals,
             unassignedMovements = loose.Select(l => new { l.Date, l.Description, l.Amount }),
@@ -63,6 +63,13 @@ public class AgentService(ICuadraDb db, IAgentModel model, TimeProvider clock, A
         return (ProposalDto.From(proposal), proposal.CostUsd);
     }
 
+    private static string Label(OrderStatus status) => status switch
+    {
+        OrderStatus.Matched => "cuadrada", OrderStatus.Review => "por revisar", OrderStatus.Unmatched => "sin cruce",
+        OrderStatus.NoMoney => "sin dinero", OrderStatus.Duplicate => "cobro duplicado",
+        OrderStatus.MissedWebhook => "confirmación perdida", OrderStatus.Approved => "aprobada", _ => "rechazada"
+    };
+
     /// <summary>Read-only tools. They run on the same connection, so row level security still applies.</summary>
     private List<AgentTool> Tools(Order order) =>
     [
@@ -75,7 +82,8 @@ public class AgentService(ICuadraDb db, IAgentModel model, TimeProvider clock, A
             async () => await db.Orders.AsNoTracking()
                 .Where(o => o.Customer == order.Customer && o.Id != order.Id)
                 .OrderByDescending(o => o.Date).Take(8)
-                .Select(o => new { o.Number, o.Amount, o.Date, Status = o.Status.ToString() }).ToListAsync())
+                .Select(o => new { o.Number, o.Amount, o.Date, o.Status }).AsAsyncEnumerable()
+                .Select(o => new { o.Number, o.Amount, o.Date, Status = Label(o.Status) }).ToListAsync())
     ];
 
     public async Task<List<int>> PendingWithoutProposalAsync(int take, CancellationToken ct) =>

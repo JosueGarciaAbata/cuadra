@@ -95,12 +95,12 @@ public class ReportService(ICuadraDb db, ICurrentUser user, TimeProvider clock)
         var approval = weeks.Select(w =>
         {
             var decided = proposals.Where(p => p.Order!.HumanApproved != null && p.Recommendation != "investigate"
-                && In(DateOnly.FromDateTime(p.CreatedAt.UtcDateTime), w)).ToList();
+                && In(p.CreatedAt.LocalDay(), w)).ToList();
             return new Approval(Label(w), Pct(decided.Count(p => p.Order!.HumanApproved == (p.Recommendation == "approve")), decided.Count));
         }).ToList();
 
         var cost = Enumerable.Range(0, 7).Reverse().Select(i => today.AddDays(-i))
-            .Select(d => new CostDay(d, proposals.Where(p => DateOnly.FromDateTime(p.CreatedAt.UtcDateTime) == d).Sum(p => p.CostUsd))).ToList();
+            .Select(d => new CostDay(d, proposals.Where(p => p.CreatedAt.LocalDay() == d).Sum(p => p.CostUsd))).ToList();
 
         var pending = orders.Where(o => Matching.IsPending(o.Status)).ToList();
         int Age(Order o) => today.DayNumber - o.Date.DayNumber;

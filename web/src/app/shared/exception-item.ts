@@ -10,7 +10,7 @@ import { Ui } from '../core/ui';
   host: { class: 'item' },
   template: `<span class="av">{{ initials(order().customer) }}</span>
     <div class="body">
-      <b>{{ order().customer }}</b>
+      <b>{{ order().customer }}</b>&ngsp;
       <span class="gr">orden #{{ order().number }}, {{ money(order().amount) }}, {{ day(order().date) }}, {{ order().channel }}</span>
       &ngsp;<span class="tag {{ status().css }}">{{ status().label }}</span>
       <div>{{ suggestion() || status().hint }}</div>

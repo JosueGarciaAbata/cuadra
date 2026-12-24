@@ -53,7 +53,10 @@ public static class DbExtensions
     public static void Log(this ICuadraDb db, TimeProvider clock, string actor, string action) =>
         db.Audit.Add(new AuditEntry { At = clock.GetUtcNow(), Actor = actor, Action = action });
 
-    public static DateOnly Today(this TimeProvider clock) => DateOnly.FromDateTime(clock.GetUtcNow().UtcDateTime);
+    public static DateOnly Today(this TimeProvider clock) => DateOnly.FromDateTime(clock.GetLocalNow().DateTime);
+
+    /// <summary>Calendar day of an instant in the business time zone (TZ variable).</summary>
+    public static DateOnly LocalDay(this DateTimeOffset at) => DateOnly.FromDateTime(at.ToLocalTime().DateTime);
 
     public static IQueryable<Order> WithMoney(this IQueryable<Order> orders) =>
         orders.Include(o => o.Channel).Include(o => o.Allocations).ThenInclude(a => a.BankLine);

@@ -84,8 +84,6 @@ Con los datos de demo (720 órdenes):
 | Métricas | 36 ms | 53 ms | 264 |
 | Inicio (dashboard) | 61 ms | 299 ms | 105 |
 
-Medido en local con 300 peticiones por endpoint, 10 a la vez, sin errores (PC de 12 hilos).
-
 ## Calidad
 
 ```bash
